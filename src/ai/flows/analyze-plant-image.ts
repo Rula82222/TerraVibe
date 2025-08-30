@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview Analyzes a plant image to detect its species or type using AI.
+ * @fileOverview Analyzes a plant image to detect its species, health, and generate a thought from the plant's perspective.
  *
  * - analyzePlantImage - A function that handles the plant image analysis process.
  * - AnalyzePlantImageInput - The input type for the analyzePlantImage function.
@@ -25,12 +25,12 @@ const AnalyzePlantImageOutputSchema = z.object({
   confidence: z
     .number()
     .describe('The confidence level of the species identification (0-1).'),
-  metadata: z
-    .object({
-        color: z.string().optional().describe('Primary color of the plant.'),
-        size: z.string().optional().describe('Estimated size of the plant (e.g., small, medium, large).'),
-    })
-    .describe('Additional metadata about the plant, if available.'),
+  isHealthy: z.boolean().describe('Whether the plant appears to be healthy or not.'),
+  plantThought: z
+    .string()
+    .describe(
+      "A short thought from the plant's perspective, reflecting its current state (e.g., 'I feel great today!' or 'I'm feeling a bit thirsty...')."
+    ),
 });
 export type AnalyzePlantImageOutput = z.infer<typeof AnalyzePlantImageOutputSchema>;
 
@@ -42,9 +42,12 @@ const analyzePlantImagePrompt = ai.definePrompt({
   name: 'analyzePlantImagePrompt',
   input: {schema: AnalyzePlantImageInputSchema},
   output: {schema: AnalyzePlantImageOutputSchema},
-  prompt: `You are an expert botanist specializing in identifying plant species from images.
+  prompt: `You are an expert botanist with a touch of magic. You can understand a plant's feelings from a picture.
 
-  Analyze the provided plant image and extract its species, provide a confidence level (0-1), and any other relevant metadata.
+  Analyze the provided plant image.
+  1. Identify its species and your confidence level (0-1).
+  2. Determine if the plant is healthy. Look for signs of wilting, discoloration, or pests.
+  3. Based on its health, generate a short thought or feeling from the plant's perspective, written in the first person. For example, if it looks dry, it might say, "I'm so thirsty, a little water would be amazing right now." If it looks vibrant, it might say, "Feeling fabulous in the sunshine today!"
 
   Image: {{media url=photoDataUri}}
   `,

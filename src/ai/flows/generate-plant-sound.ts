@@ -13,15 +13,9 @@ import {z} from 'genkit';
 import wav from 'wav';
 
 const GeneratePlantSoundInputSchema = z.object({
-  photoDataUri: z
+  plantThought: z
     .string()
-    .describe(
-      "A photo of a plant, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-  plantDescription: z
-    .string()
-    .optional()
-    .describe('Optional description of the plant.'),
+    .describe("The thought from the plant's perspective to be converted to speech."),
 });
 export type GeneratePlantSoundInput = z.infer<
   typeof GeneratePlantSoundInputSchema
@@ -47,25 +41,10 @@ const generatePlantSoundFlow = ai.defineFlow(
     outputSchema: GeneratePlantSoundOutputSchema,
   },
   async input => {
-    // Generate a description of the sound based on the plant.
-    const {text: soundDescription} = await ai.generate({
-      prompt: `You are an AI that creates descriptions for unique sounds or melodies based on plant characteristics.
-
-Analyze the following information about the plant:
-${
-  input.plantDescription ? `Description: ${input.plantDescription}` : ''
-}
-Photo: {{media url="${input.photoDataUri}"}}
-
-Based on these characteristics, create a short, imaginative description of a sound that represents the plant's essence (e.g., type, color, shape, size). The user wants to explore the sonic representation of nature.
-
-Respond with only the description of the sound.`,
-    });
-
     // Generate audio from the description using a TTS model.
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.5-flash-preview-tts',
-      prompt: soundDescription,
+      prompt: input.plantThought,
       config: {
         responseModalities: ['AUDIO'],
         speechConfig: {

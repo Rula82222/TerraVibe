@@ -55,8 +55,7 @@ export default function Capture() {
       setAnalysis(analysisResult);
 
       const soundResult = await generatePlantSound({
-        photoDataUri: dataUri,
-        plantDescription: `A ${analysisResult.species} plant.`,
+        plantThought: analysisResult.plantThought,
       });
       setSound(soundResult);
     } catch (e) {
@@ -108,7 +107,8 @@ export default function Capture() {
                 {isLoading && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/50 text-foreground z-10">
                     <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                    <p className="mt-4 text-lg font-semibold">Generating melody...</p>
+                    <p className="mt-4 text-lg font-semibold">Analyzing plant...</p>
+                    <p className="text-sm text-muted-foreground">This may take a moment.</p>
                   </div>
                 )}
               </>
