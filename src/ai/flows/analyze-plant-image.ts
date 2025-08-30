@@ -26,7 +26,10 @@ const AnalyzePlantImageOutputSchema = z.object({
     .number()
     .describe('The confidence level of the species identification (0-1).'),
   metadata: z
-    .record(z.any())
+    .object({
+        color: z.string().optional().describe('Primary color of the plant.'),
+        size: z.string().optional().describe('Estimated size of the plant (e.g., small, medium, large).'),
+    })
     .describe('Additional metadata about the plant, if available.'),
 });
 export type AnalyzePlantImageOutput = z.infer<typeof AnalyzePlantImageOutputSchema>;
