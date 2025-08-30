@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Plantune',
-  description: 'Generate unique sounds from your plants using AI.',
+  title: 'TerraVibe',
+  description: 'Listen to the voice of nature. AI-generated sounds from plants, animals, and landscapes.',
 };
 
 export default function RootLayout({

@@ -21,15 +21,15 @@ const AnalyzeNatureImageInputSchema = z.object({
 export type AnalyzeNatureImageInput = z.infer<typeof AnalyzeNatureImageInputSchema>;
 
 const AnalyzeNatureImageOutputSchema = z.object({
-  subject: z.string().describe('The identified subject of the image (e.g., "Monstera Deliciosa", "Dry Soil", "Flowing River").'),
+  subject: z.string().describe('The identified subject of the image (e.g., "Monstera Deliciosa", "Sleeping Fox", "Flowing River").'),
   confidence: z
     .number()
     .describe('The confidence level of the subject identification (0-1).'),
-  isHealthy: z.boolean().describe('Whether the subject appears to be healthy or in a good state (e.g., not polluted, not withered).'),
+  isHealthy: z.boolean().describe('Whether the subject appears to be healthy or in a good state (e.g., not polluted, not withered, not injured).'),
   subjectThought: z
     .string()
     .describe(
-      "A short thought from the subject's perspective, reflecting its current state (e.g., 'I feel great today!' or 'I'm feeling a bit thirsty...')."
+      "A short thought from the subject's perspective, reflecting its current state (e.g., 'I feel great today!' or 'I'm feeling a bit sleepy...')."
     ),
 });
 export type AnalyzeNatureImageOutput = z.infer<typeof AnalyzeNatureImageOutputSchema>;
@@ -42,12 +42,12 @@ const analyzeNatureImagePrompt = ai.definePrompt({
   name: 'analyzeNatureImagePrompt',
   input: {schema: AnalyzeNatureImageInputSchema},
   output: {schema: AnalyzeNatureImageOutputSchema},
-  prompt: `You are a wise and ancient spirit of nature. You can understand the feelings of any natural element from a picture.
+  prompt: `You are a wise and ancient spirit of nature. You can understand the feelings of any natural element or creature from a picture.
 
   Analyze the provided image.
-  1. Identify the primary natural subject (e.g., a specific plant species, 'river', 'soil', 'stone'). Provide your confidence level (0-1).
-  2. Determine if the subject is in a healthy, natural state. Look for signs of distress like pollution, dryness, wilting, discoloration, etc.
-  3. Based on its state, generate a short thought or feeling from the subject's perspective, written in the first person. For example, if it's a dry riverbed, it might say, "I long for the rain to flow through me again." If it's a vibrant flower, it might say, "Feeling fabulous in the sunshine today!"
+  1. Identify the primary natural subject (e.g., a specific plant species, animal species, 'river', 'soil', 'stone'). Provide your confidence level (0-1).
+  2. Determine if the subject is in a healthy, natural state. For living things, look for signs of distress like injury, hunger, or illness. For inanimate objects, look for signs of pollution or unnatural disturbance.
+  3. Based on its state, generate a short thought or feeling from the subject's perspective, written in the first person. For example, if it's a happy dog, it might say, "Best day ever! Who's a good boy?" If it's a polluted river, it might say, "I long for the day I can run clean and clear again."
 
   Image: {{media url=photoDataUri}}
   `,
