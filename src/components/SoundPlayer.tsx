@@ -34,7 +34,10 @@ const WaveformVisualizer = ({ isPlaying }: { isPlaying: boolean }) => {
             style={{
               height: isPlaying ? `${Math.random() * 80 + 20}%` : '10%',
               transition: 'height 0.2s ease-in-out',
-              animation: isPlaying ? `wave 1.5s infinite ease-in-out` : 'none',
+              animationName: isPlaying ? 'wave' : 'none',
+              animationDuration: '1.5s',
+              animationIterationCount: 'infinite',
+              animationTimingFunction: 'ease-in-out',
               animationDelay: `${i * 0.05}s`,
             }}
           />
