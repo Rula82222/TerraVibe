@@ -11,7 +11,7 @@ export default function HomePage() {
         </h1>
       </header>
       <p className="text-muted-foreground mb-6 text-center">
-        Discover the hidden music of nature. Upload a photo of a plant to generate a unique melody.
+        Discover the hidden music of nature. Upload a photo of any natural object to generate a unique sound.
       </p>
       <Capture />
     </div>
