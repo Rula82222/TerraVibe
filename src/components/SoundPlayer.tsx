@@ -30,14 +30,10 @@ const WaveformVisualizer = ({ isPlaying }: { isPlaying: boolean }) => {
         {Array.from({ length: barCount }).map((_, i) => (
           <div
             key={i}
-            className="w-1 bg-primary rounded-full"
+            className="w-1 bg-primary rounded-full waveform-bar"
             style={{
               height: isPlaying ? `${Math.random() * 80 + 20}%` : '10%',
               transition: 'height 0.2s ease-in-out',
-              animationName: isPlaying ? 'wave' : 'none',
-              animationDuration: '1.5s',
-              animationIterationCount: 'infinite',
-              animationTimingFunction: 'ease-in-out',
               animationDelay: `${i * 0.05}s`,
             }}
           />
@@ -54,10 +50,10 @@ const ChatDialog = ({ open, onOpenChange, plantInfo, photoDataUri }: { open: boo
 
     useEffect(() => {
         if(open) {
-            setMessages([{ role: 'assistant', content: `Hello! I'm a ${plantInfo.species}. What would you like to know about me?` }]);
+            setMessages([{ role: 'assistant', content: `Hello! I'm a ${plantInfo.subject}. What would you like to know about me?` }]);
             setInput('');
         }
-    }, [open, plantInfo.species]);
+    }, [open, plantInfo.subject]);
 
     const scrollToBottom = () => {
         setTimeout(() => {
@@ -83,7 +79,7 @@ const ChatDialog = ({ open, onOpenChange, plantInfo, photoDataUri }: { open: boo
             const chatHistory = newMessages.map(m => `${m.role}: ${m.content}`).join('\n');
             const chatInput: ChatWithPlantInput = {
                 photoDataUri,
-                plantSpecies: plantInfo.species,
+                plantSpecies: plantInfo.subject,
                 chatHistory,
                 userQuery: input
             }
@@ -102,7 +98,7 @@ const ChatDialog = ({ open, onOpenChange, plantInfo, photoDataUri }: { open: boo
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-[425px] flex flex-col h-[80vh]">
                 <DialogHeader>
-                    <DialogTitle>Chat with {plantInfo.species}</DialogTitle>
+                    <DialogTitle>Chat with {plantInfo.subject}</DialogTitle>
                 </DialogHeader>
                 <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
                     <div className="space-y-4">
@@ -184,7 +180,7 @@ export default function SoundPlayer({ image, analysis, sound, onReset }: SoundPl
     addPlant(plantData);
     toast({
         title: "Saved!",
-        description: `${analysis.species} has been added to your library.`,
+        description: `${analysis.subject} has been added to your library.`,
     });
   }
 
@@ -195,21 +191,21 @@ export default function SoundPlayer({ image, analysis, sound, onReset }: SoundPl
             <div className="relative w-full h-64">
                 <Image
                 src={image}
-                alt={analysis.species || "Plant"}
+                alt={analysis.subject || "Nature"}
                 fill
                 className="object-cover"
-                data-ai-hint="plant"
+                data-ai-hint="nature"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <CardTitle className="absolute bottom-4 left-4 text-2xl font-bold text-white">
-                    {analysis.species}
+                    {analysis.subject}
                 </CardTitle>
             </div>
         </CardHeader>
         <CardContent className="p-6 space-y-4">
             <div className="text-center p-4 bg-muted rounded-lg">
-                <p className="text-sm font-medium text-foreground">Plant's Thoughts:</p>
-                <p className="italic text-muted-foreground">"{analysis.plantThought}"</p>
+                <p className="text-sm font-medium text-foreground">Thoughts:</p>
+                <p className="italic text-muted-foreground">"{analysis.subjectThought}"</p>
             </div>
 
             <audio ref={audioRef} src={sound.audioDataUri} />

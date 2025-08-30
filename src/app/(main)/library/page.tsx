@@ -27,7 +27,7 @@ export default function LibraryPage() {
         <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-96 border-2 border-dashed rounded-lg">
             <Leaf className="w-16 h-16 mb-4" />
             <h2 className="text-xl font-semibold text-foreground">Your library is empty</h2>
-            <p className="mt-2">Capture a plant to start your collection.</p>
+            <p className="mt-2">Capture something from nature to start your collection.</p>
         </div>
       )}
     </div>

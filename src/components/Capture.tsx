@@ -6,16 +6,16 @@ import { Camera, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { analyzePlantImage } from "@/ai/flows/analyze-plant-image";
+import { analyzeNatureImage } from "@/ai/flows/analyze-nature-image";
 import { generatePlantSound } from "@/ai/flows/generate-plant-sound";
-import type { AnalyzePlantImageOutput } from "@/ai/flows/analyze-plant-image";
+import type { AnalyzeNatureImageOutput } from "@/ai/flows/analyze-nature-image";
 import type { GeneratePlantSoundOutput } from "@/ai/flows/generate-plant-sound";
 import { cn } from "@/lib/utils";
 import SoundPlayer from "./SoundPlayer";
 
 export default function Capture() {
   const [image, setImage] = useState<string | null>(null);
-  const [analysis, setAnalysis] = useState<AnalyzePlantImageOutput | null>(
+  const [analysis, setAnalysis] = useState<AnalyzeNatureImageOutput | null>(
     null
   );
   const [sound, setSound] = useState<GeneratePlantSoundOutput | null>(null);
@@ -51,11 +51,11 @@ export default function Capture() {
     setIsLoading(true);
     setError(null);
     try {
-      const analysisResult = await analyzePlantImage({ photoDataUri: dataUri });
+      const analysisResult = await analyzeNatureImage({ photoDataUri: dataUri });
       setAnalysis(analysisResult);
 
       const soundResult = await generatePlantSound({
-        plantThought: analysisResult.plantThought,
+        plantThought: analysisResult.subjectThought,
       });
       setSound(soundResult);
     } catch (e) {
@@ -64,7 +64,7 @@ export default function Capture() {
       setError(errorMessage);
       toast({
         title: "Generation Failed",
-        description: "Could not generate sound from the plant image. Please try another one.",
+        description: "Could not generate sound from the image. Please try another one.",
         variant: "destructive",
       });
     } finally {
@@ -99,15 +99,15 @@ export default function Capture() {
               <>
                 <Image
                   src={image}
-                  alt="Uploaded plant"
+                  alt="Uploaded object"
                   fill
                   className={cn("object-cover", isLoading && "opacity-20")}
-                  data-ai-hint="plant"
+                  data-ai-hint="nature"
                 />
                 {isLoading && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/50 text-foreground z-10">
                     <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                    <p className="mt-4 text-lg font-semibold">Analyzing plant...</p>
+                    <p className="mt-4 text-lg font-semibold">Analyzing...</p>
                     <p className="text-sm text-muted-foreground">This may take a moment.</p>
                   </div>
                 )}
@@ -135,7 +135,7 @@ export default function Capture() {
             className="w-full"
           >
             <Camera className="mr-2 h-5 w-5" />
-            {image ? "Try another plant" : "Select Photo"}
+            {image ? "Try another" : "Select Photo"}
           </Button>
           {error && <p className="text-destructive text-sm text-center">{error}</p>}
         </div>

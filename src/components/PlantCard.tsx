@@ -42,14 +42,14 @@ export default function PlantCard({ plant }: PlantCardProps) {
       <CardHeader className="p-0 relative h-48">
         <Image
           src={plant.image}
-          alt={plant.analysis.species}
+          alt={plant.analysis.subject}
           fill
           className="object-cover"
-          data-ai-hint="plant"
+          data-ai-hint="nature"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
         <CardTitle className="absolute bottom-2 left-4 text-white text-lg font-bold">
-          {plant.analysis.species}
+          {plant.analysis.subject}
         </CardTitle>
         <Button
             onClick={togglePlay}
